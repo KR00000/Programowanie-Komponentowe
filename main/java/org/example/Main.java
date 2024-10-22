@@ -11,7 +11,7 @@ public class Main {
         System.out.println();
         System.out.println();
 
-        golb.newPrintBoard(golb.doStep(golb.board));
+       // golb.newPrintBoard(golb.doSimulationStep(golb.getBoard()););
 
 
 

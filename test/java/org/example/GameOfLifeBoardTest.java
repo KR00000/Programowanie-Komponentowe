@@ -9,6 +9,7 @@ import java.util.Arrays;
 class GameOfLifeBoardTest {
 
 
+
 // testowanie czy generuja sie rozne tablice
    @Test
    void testGenerateBoard() {
@@ -17,11 +18,11 @@ class GameOfLifeBoardTest {
 
 
        board.generateBoard();
-       boolean[][] board1 = board.copyBoard(board.getBoard());
+       boolean[][] board1 = board.getBoard();
 
 
        board.generateBoard();
-       boolean[][] board2 = board.copyBoard(board.getBoard());
+       boolean[][] board2 = board.getBoard();
 
 
        assertFalse(Arrays.deepEquals(board1, board2));
@@ -50,8 +51,11 @@ class GameOfLifeBoardTest {
 
 
         GameOfLifeBoard board = new GameOfLifeBoard(5, 5);
+        board.setBoard(testBoard);
 
-        boolean[][] newBoard = board.doStep(testBoard);
+        board.doSimulationStep();
+
+        boolean[][] newBoard = board.getBoard();
 
         for(int i = 0; i < testBoard.length; i++){
             for(int j = 0; j < testBoard[i].length; j++){
