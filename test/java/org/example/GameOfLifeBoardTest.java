@@ -3,12 +3,117 @@ package org.example;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
+import java.io.ByteArrayOutputStream;
 
+import java.io.PrintStream;
 import java.util.Arrays;
 
 class GameOfLifeBoardTest {
 
 
+    //tstowanie gettera
+    @Test
+    void tesGetBoard() {
+        GameOfLifeBoard board = new GameOfLifeBoard(5, 5);
+
+        board.generateBoard();
+        GameOfLifeCell[][] tempBoard = board.getBoard();
+
+     for (int i = 0; i < tempBoard.length; i++) {
+         for (int j = 0; j < tempBoard[i].length; j++) {
+             assertEquals(board.getBoard()[i][j].getCellValue(), tempBoard[i][j].getCellValue());
+         }
+     }
+
+    }
+
+
+    //tstowanie settera
+    @Test
+    void tesSetBoard() {
+        GameOfLifeBoard board = new GameOfLifeBoard(4, 4);
+
+
+
+        GameOfLifeCell[][] newBoard = {
+                {new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(true)},
+                {new GameOfLifeCell(false), new GameOfLifeCell(true), new GameOfLifeCell(true), new GameOfLifeCell(false)},
+                {new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(true), new GameOfLifeCell(false)},
+                {new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(true)},
+        };
+
+        board.setBoard(newBoard);
+
+        GameOfLifeCell[][] tempBoard = board.getBoard();
+        for (int i = 0; i < tempBoard.length; i++) {
+            for (int j = 0; j < tempBoard[i].length; j++) {
+                assertEquals(newBoard[i][j].getCellValue(), tempBoard[i][j].getCellValue());
+            }
+        }
+
+    }
+// testowanie czy plansza jest wyswietlana poprawnie
+@Test
+void testPrintBoard(){
+    GameOfLifeBoard board = new GameOfLifeBoard(5, 5);
+
+    GameOfLifeCell[][] newBoard = {
+            {new GameOfLifeCell(false), new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(true), new GameOfLifeCell(true)},
+            {new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(true)},
+            {new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false)},
+            {new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(true), new GameOfLifeCell(false)},
+            {new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(true), new GameOfLifeCell(true), new GameOfLifeCell(true)}
+    };
+
+    board.setBoard(newBoard);
+
+
+    ByteArrayOutputStream outStream = new ByteArrayOutputStream();
+    PrintStream originalOut = System.out;
+    System.setOut(new PrintStream(outStream));
+
+    board.printBoard();
+
+    System.setOut(originalOut);
+
+    String output =
+            "0     1     0     1     1     \r\n" +
+            "0     0     1     0     1     \r\n" +
+            "1     0     0     0     0     \r\n" +
+            "1     0     0     1     0     \r\n" +
+            "1     0     1     1     1     \r\n" ;
+
+    assertEquals(output, outStream.toString());
+}
+//testowanie czy wartosci sa pobierane z poszczegolnych komorek
+    @Test
+    void testGet() {
+        GameOfLifeBoard board = new GameOfLifeBoard(5, 5);
+
+        board.set(1, 3, true);
+        board.set(4, 4, false);
+        board.set(3, 1, true);
+
+        assertTrue(board.get(1, 3));
+        assertFalse(board.get(4, 4));
+        assertTrue(board.get(3, 1));
+    }
+
+// testowanie ustawiana poszczegolnych komorek
+    @Test
+    void testSet() {
+
+        GameOfLifeBoard board = new GameOfLifeBoard(5, 5);
+
+
+        board.set(4, 3, true);
+
+        assertTrue(board.get(4, 3));
+
+        board.set(0, 1, false);
+
+        assertFalse(board.get(0, 1));
+    }
 
 // testowanie czy generuja sie rozne tablice
    @Test
@@ -18,11 +123,11 @@ class GameOfLifeBoardTest {
 
 
        board.generateBoard();
-       boolean[][] board1 = board.getBoard();
+       GameOfLifeCell[][] board1 = board.getBoard();
 
 
        board.generateBoard();
-       boolean[][] board2 = board.getBoard();
+       GameOfLifeCell[][] board2 = board.getBoard();
 
 
        assertFalse(Arrays.deepEquals(board1, board2));
@@ -33,20 +138,20 @@ class GameOfLifeBoardTest {
     @Test
     void testDoStep() {
 
-        boolean[][] testBoard = {
-                {true, true, false, true, false},
-                {false, false, false, false, false},
-                {false, true, false, false, false},
-                {true, false, false, true, true},
-                {true, true, false, true, true}
+        GameOfLifeCell[][] testBoard = {
+                {new GameOfLifeCell(true), new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(true), new GameOfLifeCell(false)},
+                {new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false)},
+                {new GameOfLifeCell(false), new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false)},
+                {new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(true), new GameOfLifeCell(true)},
+                {new GameOfLifeCell(true), new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(true), new GameOfLifeCell(true)}
                 };
 
-        boolean[][] newTestBoard= {
-                {false, true, false, true, false},
-                {true, true, true, false, false},
-                {true, false, false, false, true},
-                {false, false, false, true, false},
-                {false, false, false, false, false}
+        GameOfLifeCell[][] newTestBoard= {
+                {new GameOfLifeCell(false), new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(true), new GameOfLifeCell(false)},
+                {new GameOfLifeCell(true), new GameOfLifeCell(true), new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(false)},
+                {new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(true)},
+                {new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(true), new GameOfLifeCell(false)},
+                {new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false)}
         };
 
 
@@ -55,17 +160,115 @@ class GameOfLifeBoardTest {
 
         board.doSimulationStep();
 
-        boolean[][] newBoard = board.getBoard();
+        GameOfLifeCell[][] newBoard = board.getBoard();
 
         for(int i = 0; i < testBoard.length; i++){
             for(int j = 0; j < testBoard[i].length; j++){
-                assertEquals(newTestBoard[i][j], newBoard[i][j]);
+                assertEquals(newTestBoard[i][j].getCellValue(), newBoard[i][j].getCellValue());
             }
         }
 
 
     }
 
+    @Test
+    void testCountAliveCellsRow() {
 
+        GameOfLifeRow row = new GameOfLifeRow();
+
+        row.addCell(new GameOfLifeCell(true));
+        row.addCell(new GameOfLifeCell(true));
+        row.addCell(new GameOfLifeCell(false));
+        row.addCell(new GameOfLifeCell(false));
+        row.addCell(new GameOfLifeCell(true));
+
+        assertEquals(3 , row.countAliveCells());
+    }
+
+    @Test
+    void testCountDeadCellsRow() {
+
+        GameOfLifeRow row = new GameOfLifeRow();
+
+        row.addCell(new GameOfLifeCell(true));
+        row.addCell(new GameOfLifeCell(true));
+        row.addCell(new GameOfLifeCell(false));
+        row.addCell(new GameOfLifeCell(false));
+        row.addCell(new GameOfLifeCell(true));
+
+        assertEquals(2 , row.countDeadCells());
+    }
+
+    @Test
+    void testCountAliveCellsColumn() {
+
+        GameOfLifeColumn col = new GameOfLifeColumn();
+
+        col.addCell(new GameOfLifeCell(false));
+        col.addCell(new GameOfLifeCell(true));
+        col.addCell(new GameOfLifeCell(false));
+        col.addCell(new GameOfLifeCell(false));
+        col.addCell(new GameOfLifeCell(true));
+
+        assertEquals(2 , col.countAliveCells());
+    }
+
+    @Test
+    void testCountDeadCellsColumn() {
+
+        GameOfLifeColumn col = new GameOfLifeColumn();
+
+        col.addCell(new GameOfLifeCell(true));
+        col.addCell(new GameOfLifeCell(true));
+        col.addCell(new GameOfLifeCell(false));
+        col.addCell(new GameOfLifeCell(true));
+        col.addCell(new GameOfLifeCell(true));
+
+        assertEquals(1 , col.countDeadCells());
+    }
+
+
+    @Test
+    void testGetRow(){
+
+        GameOfLifeBoard board = new GameOfLifeBoard(3, 3);
+
+        GameOfLifeCell[][] testBoard = {
+                {new GameOfLifeCell(true), new GameOfLifeCell(true), new GameOfLifeCell(false)},
+                {new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false)},
+                {new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(true)}
+        };
+
+        board.setBoard(testBoard);
+
+        GameOfLifeRow row = board.getRow(2);
+
+        assertTrue(row.getCell(0).getCellValue());
+        assertFalse(row.getCell(1).getCellValue());
+        assertTrue(row.getCell(2).getCellValue());
+
+
+
+    }
+
+    // sprawdzanie czy kolumny sa dobrze pobierane
+    @Test
+    void testGetColumn(){
+        GameOfLifeBoard board = new GameOfLifeBoard(3, 3);
+
+        GameOfLifeCell[][] testBoard = {
+                {new GameOfLifeCell(true), new GameOfLifeCell(true), new GameOfLifeCell(false)},
+                {new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false)},
+                {new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(true)}
+        };
+
+        board.setBoard(testBoard);
+
+        GameOfLifeColumn column = board.getColumn(1);
+
+        assertTrue(column.getCell(0).getCellValue());
+        assertFalse(column.getCell(1).getCellValue());
+        assertFalse(column.getCell(2).getCellValue());
+    }
 
 }

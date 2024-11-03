@@ -4,35 +4,40 @@ import java.util.Random;
 
 public class GameOfLifeBoard {
 
-    private boolean [][] board;
+    private GameOfLifeCell[][] board;
     private GameOfLifeSimulator simulator;
 
     public GameOfLifeBoard(int n, int m){
-        this.board = new boolean[n][m];
+        this.board = new GameOfLifeCell[n][m];
         this.simulator = new PlainGameOfLifeSimulator();
+
+        for(int i = 0; i < n; i++){
+            for(int j = 0; j < m; j++){
+                board[i][j] = new GameOfLifeCell(false);
+            }
+        }
     }
 
 
-    public boolean get(int x, int y){
-        return board[x][y];
+   public boolean get(int x, int y){
+        return board[x][y].getCellValue();
     }
 
     public void set(int x, int y, boolean value){
-        board[x][y] = value;
+        board[x][y].updateState(value);
     }
 
-    public boolean[][] getBoard() {
-
-        boolean[][] newBoard = new boolean[board.length][board[0].length];
+    public GameOfLifeCell[][] getBoard() {
+        GameOfLifeCell[][] newBoard = new GameOfLifeCell[board.length][board[0].length];
         for (int i = 0; i < board.length; i++) {
             for (int j = 0; j < board[i].length; j++) {
-                newBoard[i][j] = board[i][j];
+                newBoard[i][j] = new GameOfLifeCell(board[i][j].getCellValue());
             }
         }
         return newBoard;
     }
 
-    public void setBoard(boolean[][] board) {
+    public void setBoard(GameOfLifeCell[][] board) {
         this.board = board;
     }
 
@@ -41,29 +46,38 @@ public class GameOfLifeBoard {
         Random r = new Random();
         for (int i = 0; i < board.length; i++) {
             for (int j = 0; j < board[i].length; j++) {
-                board[i][j] = r.nextBoolean();
+                board[i][j].updateState(r.nextBoolean());
             }
         }
 
     }
 
-
-    public int getRows() {
-        return board.length;
+    public GameOfLifeRow getRow(int y){
+        GameOfLifeRow row = new GameOfLifeRow();
+        for (int x = 0; x < board[y].length; x++){
+            row.addCell(board[y][x]);
+        }
+        return row;
     }
 
-    // Zwraca liczbę kolumn w planszy
-    public int getCols() {
-        return (board.length > 0) ? board[0].length : 0;
+
+    public GameOfLifeColumn getColumn(int x){
+        GameOfLifeColumn column = new GameOfLifeColumn();
+        for (int y = 0; y < board[x].length; y++){
+            column.addCell(board[y][x]);
+        }
+        return column;
     }
+
+
 
 
     // wyswietlanie poczatkowej tablicy
     public void printBoard(){
-        generateBoard();
+        getBoard();
        for(int i = 0; i < board.length; i++){
            for(int j = 0; j < board[i].length; j++){
-               System.out.printf("%-6s", board[i][j] ? 1 : 0);
+               System.out.printf("%-6s", board[i][j].getCellValue() ? 1 : 0);
 
            }
            System.out.println();
@@ -76,18 +90,6 @@ public class GameOfLifeBoard {
         //newPrintBoard();
     }
 
-
-  /*  // wyswietlanie nowej tablicy
-    public void newPrintBoard(){
-
-        for(int i = 0; i < getRows(); i++){
-            for(int j = 0; j < getCols(); j++){
-                System.out.printf("%-6s", this.board[i][j] ? 1 : 0);
-
-            }
-            System.out.println();
-        }
-    }*/
 
 }
 

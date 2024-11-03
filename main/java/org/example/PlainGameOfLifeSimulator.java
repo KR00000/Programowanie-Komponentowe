@@ -6,42 +6,46 @@ public class PlainGameOfLifeSimulator implements GameOfLifeSimulator {
     // kopiowanie tablicy oraz zamiana komórek w nowej tablicy
     public void doStep(GameOfLifeBoard board){
 
-        boolean[][] currentBoard = board.getBoard();
-        boolean[][] newBoard = new boolean[currentBoard.length][currentBoard[0].length];
+        GameOfLifeCell[][] currentBoard = board.getBoard();
 
         for(int i = 0; i < currentBoard.length; i++){
             for(int j = 0; j < currentBoard[i].length; j++){
+
                 int licznik = 0;
 
                 // obliczanie komorek na podstawie reszty by sprawdzic komorki sasiadujace
-                int up = (i - 1 + newBoard.length) % newBoard.length;
-                int down = (i + 1) % newBoard.length;
-                int left = (j - 1 + newBoard[i].length) % newBoard[i].length;
-                int right = (j + 1) % newBoard[i].length;
+                int up = (i - 1 + currentBoard.length) % currentBoard.length;
+                int down = (i + 1) % currentBoard.length;
+                int left = (j - 1 + currentBoard[i].length) % currentBoard[i].length;
+                int right = (j + 1) % currentBoard[i].length;
 
-                if (currentBoard[up][j])
+                if (currentBoard[up][j].getCellValue())
                     licznik++;       // gora
-                if (currentBoard[up][left])
+                if (currentBoard[up][left].getCellValue())
                     licznik++;    // lewy-gorny
-                if (currentBoard[up][right])
+                if (currentBoard[up][right].getCellValue())
                     licznik++;   // prawy-gorny
-                if (currentBoard[down][j])
+                if (currentBoard[down][j].getCellValue())
                     licznik++;     // dol
-                if (currentBoard[down][left])
+                if (currentBoard[down][left].getCellValue())
                     licznik++;  // lewy-dolny
-                if (currentBoard[down][right])
+                if (currentBoard[down][right].getCellValue())
                     licznik++; // prawy-dolny
-                if (currentBoard[i][left])
+                if (currentBoard[i][left].getCellValue())
                     licznik++;     // lewo
-                if (currentBoard[i][right])
+                if (currentBoard[i][right].getCellValue())
                     licznik++;    // prawo
 
-                if(licznik == 3) newBoard[i][j] = true;
-                else if(licznik == 2 && currentBoard[i][j] != false)newBoard[i][j] = true;
-                else newBoard[i][j] = false;
+                currentBoard[i][j].setAliveNeighbors(licznik);
+            }
+       }
+        for (int i = 0; i < currentBoard.length; i++) {
+            for (int j = 0; j < currentBoard[i].length; j++) {
 
+                boolean nextState = currentBoard[i][j].nextState();
+                currentBoard[i][j].updateState(nextState);
             }
         }
-        board.setBoard(newBoard);
+        board.setBoard(currentBoard);
     }
 }
