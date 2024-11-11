@@ -53,18 +53,18 @@ public class GameOfLifeBoard {
     }
 
     public GameOfLifeRow getRow(int y){
-        GameOfLifeRow row = new GameOfLifeRow();
+        GameOfLifeRow row = new GameOfLifeRow(board[y].length);
         for (int x = 0; x < board[y].length; x++){
-            row.addCell(board[y][x]);
+            row.setCell(x, board[y][x]);
         }
         return row;
     }
 
 
     public GameOfLifeColumn getColumn(int x){
-        GameOfLifeColumn column = new GameOfLifeColumn();
+        GameOfLifeColumn column = new GameOfLifeColumn(board[x].length);
         for (int y = 0; y < board[x].length; y++){
-            column.addCell(board[y][x]);
+            column.setCell(y ,board[y][x]);
         }
         return column;
     }

@@ -2,15 +2,19 @@ package org.example;
 
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class GameOfLifeRow {
-    private List<GameOfLifeCell> cellsRow = new ArrayList<>();
+    private List<GameOfLifeCell> cellsRow;
 
-    public void addCell(GameOfLifeCell cell){
-        cellsRow.add(cell);
+    public GameOfLifeRow(int size) {
+        cellsRow = new ArrayList<>(Collections.nCopies(size, null));
     }
 
+    public void setCell(int cellNumber, GameOfLifeCell cell) {
+        cellsRow.set(cellNumber, cell);
+    }
 
     public GameOfLifeCell getCell(int cellNumber){
         return cellsRow.get(cellNumber);

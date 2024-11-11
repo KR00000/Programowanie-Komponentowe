@@ -174,13 +174,14 @@ void testPrintBoard(){
     @Test
     void testCountAliveCellsRow() {
 
-        GameOfLifeRow row = new GameOfLifeRow();
+        GameOfLifeRow row = new GameOfLifeRow(5);
 
-        row.addCell(new GameOfLifeCell(true));
-        row.addCell(new GameOfLifeCell(true));
-        row.addCell(new GameOfLifeCell(false));
-        row.addCell(new GameOfLifeCell(false));
-        row.addCell(new GameOfLifeCell(true));
+        row.setCell(0, new GameOfLifeCell(true));
+        row.setCell(1, new GameOfLifeCell(false));
+        row.setCell(2, new GameOfLifeCell(true));
+        row.setCell(3, new GameOfLifeCell(false));
+        row.setCell(4, new GameOfLifeCell(true));
+
 
         assertEquals(3 , row.countAliveCells());
     }
@@ -188,27 +189,28 @@ void testPrintBoard(){
     @Test
     void testCountDeadCellsRow() {
 
-        GameOfLifeRow row = new GameOfLifeRow();
+        GameOfLifeRow row = new GameOfLifeRow(5);
 
-        row.addCell(new GameOfLifeCell(true));
-        row.addCell(new GameOfLifeCell(true));
-        row.addCell(new GameOfLifeCell(false));
-        row.addCell(new GameOfLifeCell(false));
-        row.addCell(new GameOfLifeCell(true));
+        row.setCell(0, new GameOfLifeCell(true));
+        row.setCell(1, new GameOfLifeCell(false));
+        row.setCell(2, new GameOfLifeCell(false));
+        row.setCell(3, new GameOfLifeCell(false));
+        row.setCell(4, new GameOfLifeCell(true));
 
-        assertEquals(2 , row.countDeadCells());
+
+        assertEquals(3 , row.countDeadCells());
     }
 
     @Test
     void testCountAliveCellsColumn() {
 
-        GameOfLifeColumn col = new GameOfLifeColumn();
+        GameOfLifeColumn col = new GameOfLifeColumn(5);
 
-        col.addCell(new GameOfLifeCell(false));
-        col.addCell(new GameOfLifeCell(true));
-        col.addCell(new GameOfLifeCell(false));
-        col.addCell(new GameOfLifeCell(false));
-        col.addCell(new GameOfLifeCell(true));
+        col.setCell(0, new GameOfLifeCell(false));
+        col.setCell(1, new GameOfLifeCell(false));
+        col.setCell(2, new GameOfLifeCell(true));
+        col.setCell(3, new GameOfLifeCell(true));
+        col.setCell(4, new GameOfLifeCell(false));
 
         assertEquals(2 , col.countAliveCells());
     }
@@ -216,17 +218,16 @@ void testPrintBoard(){
     @Test
     void testCountDeadCellsColumn() {
 
-        GameOfLifeColumn col = new GameOfLifeColumn();
+        GameOfLifeColumn col = new GameOfLifeColumn(5);
 
-        col.addCell(new GameOfLifeCell(true));
-        col.addCell(new GameOfLifeCell(true));
-        col.addCell(new GameOfLifeCell(false));
-        col.addCell(new GameOfLifeCell(true));
-        col.addCell(new GameOfLifeCell(true));
+        col.setCell(0, new GameOfLifeCell(false));
+        col.setCell(1, new GameOfLifeCell(false));
+        col.setCell(2, new GameOfLifeCell(true));
+        col.setCell(3, new GameOfLifeCell(true));
+        col.setCell(4, new GameOfLifeCell(false));
 
-        assertEquals(1 , col.countDeadCells());
+        assertEquals(3 , col.countDeadCells());
     }
-
 
     @Test
     void testGetRow(){
