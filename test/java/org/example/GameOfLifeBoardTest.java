@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import java.io.ByteArrayOutputStream;
 
+import java.io.File;
+import java.io.IOException;
 import java.io.PrintStream;
 import java.util.Arrays;
 
@@ -271,5 +273,254 @@ void testPrintBoard(){
         assertFalse(column.getCell(1).getCellValue());
         assertFalse(column.getCell(2).getCellValue());
     }
+
+
+
+    @Test
+    void testBoardToString() {
+        GameOfLifeBoard board = new GameOfLifeBoard(3, 3);
+        board.set(0, 0, true);
+
+        String boardString = board.toString();
+        assertNotNull(boardString);
+        assertTrue(boardString.contains("board"));
+    }
+
+    @Test
+    void testRowToString() {
+        GameOfLifeRow row = new GameOfLifeRow(3);
+        row.setCell(0, new GameOfLifeCell(true));
+        String rowString = row.toString();
+
+        assertNotNull(rowString);
+        assertTrue(rowString.contains("cellsRow"));
+    }
+
+    @Test
+    void testColToString() {
+        GameOfLifeColumn col = new GameOfLifeColumn(3);
+        col.setCell(0, new GameOfLifeCell(true));
+        String colString = col.toString();
+
+        assertNotNull(colString);
+        assertTrue(colString.contains("cellsCol"));
+    }
+
+    @Test
+    void testCellToString() {
+        GameOfLifeCell cell = new GameOfLifeCell(true);
+        String cellString = cell.toString();
+
+        assertNotNull(cellString);
+        assertTrue(cellString.contains("value"));
+    }
+
+
+    @Test
+    void testBoardHashCode(){
+        GameOfLifeBoard board1 = new GameOfLifeBoard(2, 2);
+        GameOfLifeBoard board2 = new GameOfLifeBoard(2, 2);
+        GameOfLifeBoard board3 = new GameOfLifeBoard(2, 2);
+
+        board1.set(0,0,true);
+        board1.set(1,1,false);
+        board1.set(0,1,true);
+        board1.set(1,0,false);
+
+        board2.set(0,0,true);
+        board2.set(1,1,false);
+        board2.set(0,1,true);
+        board2.set(1,0,false);
+
+        board3.set(0,0,true);
+        board3.set(1,1,false);
+        board3.set(0,1,false);
+        board3.set(1,0,true);
+
+        assertEquals(board1.hashCode(), board2.hashCode());
+        assertNotEquals(board1.hashCode(), board3.hashCode());
+
+    }
+    @Test
+    void testRowHashCode() {
+        GameOfLifeRow row1 = new GameOfLifeRow(3);
+        GameOfLifeRow row2 = new GameOfLifeRow(3);
+        GameOfLifeRow row3 = new GameOfLifeRow(3);
+
+        row1.setCell(0, new GameOfLifeCell(true));
+        row1.setCell(1, new GameOfLifeCell(false));
+        row1.setCell(2, new GameOfLifeCell(false));
+
+        row2.setCell(0, new GameOfLifeCell(true));
+        row2.setCell(1, new GameOfLifeCell(false));
+        row2.setCell(2, new GameOfLifeCell(false));
+
+        row3.setCell(0, new GameOfLifeCell(false));
+        row3.setCell(1, new GameOfLifeCell(false));
+        row3.setCell(2, new GameOfLifeCell(true));
+
+        assertEquals(row1.hashCode(), row2.hashCode());
+        assertNotEquals(row1.hashCode(), row3.hashCode());
+    }
+
+    @Test
+    void testColumnHashCode() {
+        GameOfLifeColumn col1 = new GameOfLifeColumn(3);
+        GameOfLifeColumn col2 = new GameOfLifeColumn(3);
+        GameOfLifeColumn col3 = new GameOfLifeColumn(3);
+
+        col1.setCell(0, new GameOfLifeCell(true));
+        col1.setCell(1, new GameOfLifeCell(false));
+        col1.setCell(2, new GameOfLifeCell(false));
+
+        col2.setCell(0, new GameOfLifeCell(true));
+        col2.setCell(1, new GameOfLifeCell(false));
+        col2.setCell(2, new GameOfLifeCell(false));
+
+        col3.setCell(0, new GameOfLifeCell(false));
+        col3.setCell(1, new GameOfLifeCell(false));
+        col3.setCell(2, new GameOfLifeCell(true));
+
+        assertEquals(col1.hashCode(), col2.hashCode());
+        assertNotEquals(col1.hashCode(), col3.hashCode());
+    }
+    @Test
+    void testCellHashCode() {
+        GameOfLifeCell cell1 = new GameOfLifeCell(true);
+        GameOfLifeCell cell2 = new GameOfLifeCell(true);
+        GameOfLifeCell cell3 = new GameOfLifeCell(false);
+
+        assertEquals(cell1.hashCode(), cell2.hashCode());
+        assertNotEquals(cell1.hashCode(), cell3.hashCode());
+    }
+
+    @Test
+    void testBoardEquals(){
+        GameOfLifeBoard board1 = new GameOfLifeBoard(2, 2);
+        GameOfLifeBoard board2 = new GameOfLifeBoard(2, 2);
+        GameOfLifeBoard board3 = new GameOfLifeBoard(2, 2);
+
+        board1.set(0,0,true);
+        board1.set(1,1,false);
+        board1.set(0,1,true);
+        board1.set(1,0,false);
+
+        board2.set(0,0,true);
+        board2.set(1,1,false);
+        board2.set(0,1,true);
+        board2.set(1,0,false);
+
+        board3.set(0,0,true);
+        board3.set(1,1,false);
+        board3.set(0,1,false);
+        board3.set(1,0,true);
+
+        assertTrue(board1.equals(board2));
+        assertFalse(board1.equals(board3));
+        assertFalse(board1.equals(null));
+
+        GameOfLifeBoard board = new GameOfLifeBoard(2, 2);
+
+        assertFalse(board.equals(new Object()));
+        assertTrue(board.equals(board));
+
+    }
+    @Test
+    void testRowEquals() {
+        GameOfLifeRow row1 = new GameOfLifeRow(3);
+        GameOfLifeRow row2 = new GameOfLifeRow(3);
+        GameOfLifeRow row3 = new GameOfLifeRow(3);
+
+        row1.setCell(0, new GameOfLifeCell(true));
+        row1.setCell(1, new GameOfLifeCell(false));
+        row1.setCell(2, new GameOfLifeCell(false));
+
+        row2.setCell(0, new GameOfLifeCell(true));
+        row2.setCell(1, new GameOfLifeCell(false));
+        row2.setCell(2, new GameOfLifeCell(false));
+
+        row3.setCell(0, new GameOfLifeCell(false));
+        row3.setCell(1, new GameOfLifeCell(false));
+        row3.setCell(2, new GameOfLifeCell(true));
+
+        assertTrue(row1.equals(row2));
+        assertFalse(row1.equals(row3));
+        assertFalse(row1.equals(null));
+
+        assertFalse(row1.equals(new Object()));
+        assertTrue(row1.equals(row1));
+    }
+    @Test
+    void testColumnEquals() {
+        GameOfLifeColumn col1 = new GameOfLifeColumn(3);
+        GameOfLifeColumn col2 = new GameOfLifeColumn(3);
+        GameOfLifeColumn col3 = new GameOfLifeColumn(3);
+
+        col1.setCell(0, new GameOfLifeCell(true));
+        col1.setCell(1, new GameOfLifeCell(false));
+        col1.setCell(2, new GameOfLifeCell(false));
+
+        col2.setCell(0, new GameOfLifeCell(true));
+        col2.setCell(1, new GameOfLifeCell(false));
+        col2.setCell(2, new GameOfLifeCell(false));
+
+        col3.setCell(0, new GameOfLifeCell(false));
+        col3.setCell(1, new GameOfLifeCell(false));
+        col3.setCell(2, new GameOfLifeCell(true));
+
+        assertTrue(col1.equals(col2));
+        assertFalse(col1.equals(col3));
+        assertFalse(col1.equals(null));
+
+        assertFalse(col1.equals(new Object()));
+        assertTrue(col1.equals(col1));
+    }
+
+    @Test
+    void testCellEquals() {
+        GameOfLifeCell cell1 = new GameOfLifeCell(true);
+        GameOfLifeCell cell2 = new GameOfLifeCell(true);
+        GameOfLifeCell cell3 = new GameOfLifeCell(false);
+
+
+        assertTrue(cell1.equals(cell2));
+        assertFalse(cell1.equals(cell3));
+        assertFalse(cell1.equals(null));
+
+        assertFalse(cell1.equals(new Object()));
+        assertTrue(cell1.equals(cell1));
+    }
+
+
+
+
+    @Test
+    void testWriteAndRead() throws IOException, ClassNotFoundException {
+
+        final String TEST_FILE_NAME = "test_board.dat";
+
+        FileGameOfLifeBoardDao dao = new FileGameOfLifeBoardDao(TEST_FILE_NAME);
+
+
+        GameOfLifeBoard board = new GameOfLifeBoard(3, 3);
+        board.set(0, 0, true);
+        board.set(1, 1, true);
+        board.set(2, 2, true);
+
+
+        dao.write(board);
+
+        GameOfLifeBoard readBoard = dao.read();
+
+        assertEquals(board, readBoard);
+
+
+        File file = new File(TEST_FILE_NAME);
+        if (file.exists()) {
+            file.delete();
+        }
+
+    }
+
 
 }

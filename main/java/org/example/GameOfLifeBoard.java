@@ -1,11 +1,21 @@
 package org.example;
 
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+
+import java.io.Serializable;
 import java.util.Random;
 
-public class GameOfLifeBoard {
+
+
+public class GameOfLifeBoard implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private GameOfLifeCell[][] board;
-    private GameOfLifeSimulator simulator;
+    private transient GameOfLifeSimulator simulator;
 
     public GameOfLifeBoard(int n, int m){
         this.board = new GameOfLifeCell[n][m];
@@ -88,6 +98,31 @@ public class GameOfLifeBoard {
     public void doSimulationStep(){
         simulator.doStep(this);
         //newPrintBoard();
+    }
+
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof GameOfLifeBoard)) return false;
+        GameOfLifeBoard other = (GameOfLifeBoard) obj;
+        return new EqualsBuilder()
+                .append(board, other.board)
+                .isEquals();
+    }
+
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(board)
+                .toHashCode();
+    }
+
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this, ToStringStyle.MULTI_LINE_STYLE)
+                .append("board", board)
+                .toString();
     }
 
 
