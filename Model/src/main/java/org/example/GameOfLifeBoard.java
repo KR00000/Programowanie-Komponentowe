@@ -10,7 +10,7 @@ import java.util.Random;
 
 
 
-public class GameOfLifeBoard implements Serializable {
+public class GameOfLifeBoard implements Serializable, Cloneable {
 
     private static final long serialVersionUID = 1L;
 
@@ -123,6 +123,26 @@ public class GameOfLifeBoard implements Serializable {
         return new ToStringBuilder(this, ToStringStyle.MULTI_LINE_STYLE)
                 .append("board", board)
                 .toString();
+    }
+
+
+    @Override
+    public GameOfLifeBoard clone() {
+        try {
+            GameOfLifeBoard cloned = (GameOfLifeBoard) super.clone();
+
+            cloned.board = new GameOfLifeCell[board.length][board[0].length];
+
+            for(int i = 0; i < board.length; i++){
+                for(int j = 0; j < board[i].length; j++){
+                    cloned.board[i][j] = board[i][j].clone();
+                }
+            }
+            return cloned;
+        } catch (CloneNotSupportedException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 
 

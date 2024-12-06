@@ -7,7 +7,7 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 
 import java.io.Serializable;
 
-public class GameOfLifeCell implements Serializable {
+public class GameOfLifeCell implements Serializable, Cloneable, Comparable<GameOfLifeCell> {
 
     private boolean value;
     private int aliveNeighbors;
@@ -73,4 +73,20 @@ public class GameOfLifeCell implements Serializable {
                 .append(aliveNeighbors)
                 .toHashCode();
     }
+
+    @Override
+    public GameOfLifeCell clone() throws CloneNotSupportedException {
+        return (GameOfLifeCell) super.clone();
+    }
+
+    @Override
+    public int compareTo(GameOfLifeCell o) {
+        int valueComparison = Boolean.compare(this.value, o.value);
+
+        if (valueComparison != 0) {
+            return valueComparison;
+        }
+        return Integer.compare(this.aliveNeighbors, o.aliveNeighbors);
+    }
+
 }

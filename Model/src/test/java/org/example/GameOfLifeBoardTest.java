@@ -522,5 +522,99 @@ void testPrintBoard(){
 
     }
 
+    @Test
+    void testCellClone() throws CloneNotSupportedException {
+        GameOfLifeCell original = new GameOfLifeCell(true);
+        GameOfLifeCell cloned = original.clone();
+        assertNotSame(original, cloned);
+        assertEquals(original, cloned);
+    }
+
+    @Test
+    public void testRowClone() throws CloneNotSupportedException {
+        GameOfLifeRow row = new GameOfLifeRow(3);
+        row.setCell(0, new GameOfLifeCell(false));
+        row.setCell(1, new GameOfLifeCell(true));
+        row.setCell(2, new GameOfLifeCell(false));
+
+        GameOfLifeRow clonedRow = row.clone();
+
+        assertNotNull(clonedRow);
+        assertNotSame(row, clonedRow);
+
+        for (int i = 0; i < 3; i++) {
+            assertNotSame(row.getCell(i), clonedRow.getCell(i));
+            assertEquals(row.getCell(i).getCellValue(), clonedRow.getCell(i).getCellValue());
+        }
+
+        row.getCell(1).updateState(false);
+        assertNotEquals(row.getCell(1).getCellValue(), clonedRow.getCell(1).getCellValue());
+
+    }
+
+    @Test
+    public void testColClone() throws CloneNotSupportedException {
+        GameOfLifeColumn col = new GameOfLifeColumn(3);
+        col.setCell(0, new GameOfLifeCell(false));
+        col.setCell(1, new GameOfLifeCell(true));
+        col.setCell(2, new GameOfLifeCell(false));
+
+        GameOfLifeColumn clonedCol = col.clone();
+
+        assertNotNull(clonedCol);
+        assertNotSame(col, clonedCol);
+
+        for (int i = 0; i < 3; i++) {
+            assertNotSame(col.getCell(i), clonedCol.getCell(i));
+            assertEquals(col.getCell(i).getCellValue(), clonedCol.getCell(i).getCellValue());
+        }
+
+        col.getCell(1).updateState(false);
+        assertNotEquals(col.getCell(1).getCellValue(), clonedCol.getCell(1).getCellValue());
+
+    }
+
+    @Test
+    public void testBoardClone() throws CloneNotSupportedException {
+        GameOfLifeBoard original = new GameOfLifeBoard(3, 3);
+        original.set(0, 0, true);
+        original.set(1, 1, true);
+        original.set(2, 2, true);
+        GameOfLifeBoard cloned = original.clone();
+        assertNotSame(original, cloned);
+        assertEquals(original, cloned);
+
+        assertTrue(cloned.get(0, 0));
+        assertTrue(cloned.get(1, 1));
+        assertTrue(cloned.get(2, 2));
+    }
+
+    @Test
+    void testCompareToTrueFalse() throws CloneNotSupportedException {
+
+        GameOfLifeCell cell1 = new GameOfLifeCell(true);
+        GameOfLifeCell cell2 = new GameOfLifeCell(false);
+
+       assertTrue(cell1.compareTo(cell2) > 0);
+       assertTrue(cell2.compareTo(cell1) < 0);
+       assertTrue(cell2.compareTo(cell2) == 0);
+    }
+
+    @Test
+    void testCompareToValue() {
+
+        GameOfLifeCell cell1 = new GameOfLifeCell(true);
+        cell1.setAliveNeighbors(3);
+        GameOfLifeCell cell2 = new GameOfLifeCell(true);
+        cell2.setAliveNeighbors(2);
+        GameOfLifeCell cell3 = new GameOfLifeCell(true);
+        cell3.setAliveNeighbors(2);
+
+        assertTrue(cell1.compareTo(cell2) > 0);
+        assertTrue(cell2.compareTo(cell1) < 0);
+        assertEquals(0, cell3.compareTo(cell2));
+    }
+
+
 
 }
